@@ -21,6 +21,15 @@ Aplicación de escritorio desarrollada en **C# (.NET Windows Forms)** para el co
 
 ---
 
+### Modo Aprendizaje y Reproducción Continua (*Teach & Playback*)
+El núcleo operativo del sistema permite programar rutinas de movimiento sin necesidad de calcular ni escribir coordenadas manualmente:
+* **Grabación en tiempo real (*Modo Aprendizaje*):** Al activarlo, el software registra automáticamente cada cambio de posición ejecutado con el joystick de PS4 mientras se guía el brazo hacia los puntos de trabajo.
+* **Edición paso a paso:** Permite refinar la trayectoria grabada agregando, reemplazando o eliminando posiciones puntuales desde la lista de pasos.
+* **Ejecución cíclica indefinida (`Bucle`):** Reproduce toda la secuencia almacenada con tiempos de espera controlados entre movimientos y repetición continua hasta detener la rutina.
+* **Exportación e importación:** Guarda y recupera trayectorias completas en archivos `.txt` (`StreamWriter` / `StreamReader`) para reutilizar secuencias sin volver a programarlas.
+
+---
+
 ## Arquitectura y Hardware
 
 El sistema físico está compuesto por los siguientes módulos:
