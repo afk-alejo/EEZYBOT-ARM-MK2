@@ -46,6 +46,16 @@ La aplicación de escritorio opera bajo una arquitectura orientada a eventos y t
   * **Codo:** `120° – 180°`
   * **Pinza:** `20° – 150°`
 
+   ### Mapeo de Controles (DualShock 4)
+
+| Acción / Articulación | Control en Mando PS4 | Comportamiento / Rango |
+| :--- | :--- | :--- |
+| **Base** | *(Completar: ej. Stick Izquierdo X / L1-R1)* | Giro horizontal (`0°` a `180°`) |
+| **Hombro** | **Stick Izquierdo (Eje Y)** | Elevación con zona muerta filtrada (`60°` a `120°`) |
+| **Codo** | **Stick Derecho (Eje Y)** | Extensión con zona muerta filtrada (`120°` a `180°`) |
+| **Pinza** | *(Completar: ej. L2-R2 / Círculo-Equis)* | Apertura y cierre (`20°` a `150°`) |
+| **Velocidad de paso** | **Botón Triángulo** | Alterna por flanco entre **Lento (1°)**, **Medio (2°)** y **Rápido (4°)** |
+
 ### 3. Automatización y Programación de Trayectorias
 * **Edición paso a paso y Modo Aprendizaje:** Permite capturar, reemplazar o eliminar coordenadas manualmente, o activar el *Modo Aprendizaje* para grabar de forma continua cada cambio de posición realizado con el joystick.
 * **Reproducción en bucle:** Ejecución secuencial con retardo controlado entre pasos y opción de repetición cíclica (`Bucle`).
