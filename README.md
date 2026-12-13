@@ -26,8 +26,8 @@ El núcleo operativo del sistema permite programar rutinas de movimiento sin nec
 * **Grabación en tiempo real (*Modo Aprendizaje*):** Al activarlo, el software registra automáticamente cada cambio de posición ejecutado con el joystick de PS4 mientras se guía el brazo hacia los puntos de trabajo.
 * **Edición paso a paso:** Permite refinar la trayectoria grabada agregando, reemplazando o eliminando posiciones puntuales desde la lista de pasos.
 * **Ejecución cíclica indefinida (`Bucle`):** Reproduce toda la secuencia almacenada con tiempos de espera controlados entre movimientos y repetición continua hasta detener la rutina.
-* **Exportación e importación:** Guarda y recupera trayectorias completas en archivos `.txt` (`StreamWriter` / `StreamReader`) para reutilizar secuencias sin volver a programarlas.
-
+* **Exportación e importación:** Guarda y recupera trayectorias completas en archivos `.txt` para reutilizar secuencias sin volver a programarlas.
+ 
 ---
 
 ## Arquitectura y Hardware
@@ -36,7 +36,7 @@ El sistema físico está compuesto por los siguientes módulos:
 
 * **Estructura y actuadores:** Brazo robótico **EEZYbotARM MK2** impreso en 3D y fijado sobre una base rígida de madera para evitar vibraciones o vuelcos durante desplazamientos rápidos. Cuenta con **3 servomotores MG996R** (base, hombro y codo) y **1 servomotor SG90** (pinza).
 * **Microcontrolador y driver PWM:** Un **ESP32** recibe las tramas de ángulos desde la PC por puerto serie (**UART a 115200 baudios**) y comanda los servomotores a través de un módulo **PCA9685** conectado mediante **bus I2C**.
-* **Alimentación dedicada:** Los servomotores se alimentan de forma independiente mediante la línea de **5 V de una fuente ATX de PC**, evitando caídas de tensión o reinicios del ESP32 al mover múltiples ejes en simultáneo.
+* **Alimentación dedicada:** Los servomotores se alimentan de forma independiente a **5 V de una fuente externa**, evitando caídas de tensión o reinicios del ESP32 al mover múltiples ejes en simultáneo.
 * **Control manual:** Joystick **DualShock 4 (PS4)** vinculado por Bluetooth a la computadora.
 
 ![Etapa de control: ESP32 conectado por I2C al driver PWM PCA9685](Media/circuito-esp32-pca9685.jpeg)
@@ -76,7 +76,7 @@ La aplicación de escritorio opera bajo una arquitectura orientada a eventos y t
 ### 3. Automatización y Programación de Trayectorias
 * **Edición paso a paso y Modo Aprendizaje:** Permite capturar, reemplazar o eliminar coordenadas manualmente, o activar el *Modo Aprendizaje* para grabar de forma continua cada cambio de posición realizado con el joystick.
 * **Reproducción en bucle:** Ejecución secuencial con retardo controlado entre pasos y opción de repetición cíclica (`Bucle`).
-* **Portabilidad:** Exportación e importación de rutinas en archivos `.txt` mediante `StreamWriter` y `StreamReader`.
+* **Portabilidad:** Exportación e importación de rutinas en archivos `.txt` mediante `System.IO.File` (`File.WriteAllLines` y `File.ReadAllLines`) con cuadros de diálogo nativos de Windows.
 
 ### 4. Persistencia y Trazabilidad en SQL Server
 * Migrado desde SQLite a **SQL Server** utilizando `Microsoft.Data.SqlClient`.
