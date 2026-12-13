@@ -21,7 +21,7 @@ Aplicación de escritorio desarrollada en **C# (.NET Windows Forms)** para el co
 
 ---
 
-### Modo Aprendizaje y Reproducción Continua (*Teach & Playback*)
+### Modo Aprendizaje y Reproducción Continua
 El núcleo operativo del sistema permite programar rutinas de movimiento sin necesidad de calcular ni escribir coordenadas manualmente:
 * **Grabación en tiempo real (*Modo Aprendizaje*):** Al activarlo, el software registra automáticamente cada cambio de posición ejecutado con el joystick de PS4 mientras se guía el brazo hacia los puntos de trabajo.
 * **Edición paso a paso:** Permite refinar la trayectoria grabada agregando, reemplazando o eliminando posiciones puntuales desde la lista de pasos.
