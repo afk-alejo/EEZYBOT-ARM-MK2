@@ -8,12 +8,16 @@ Aplicación de escritorio desarrollada en **C# (.NET Windows Forms)** para el co
 
 ## Demostración
 
-<!-- Descomentar estas líneas cuando agregues las capturas y fotos en la carpeta Media/ -->
-<!--
-![Armado físico del brazo robótico](Media/armado_hardware.jpg)
-![Interfaz gráfica de control en C#](Media/interfaz_principal.png)
-![Demostración de movimiento](Media/demostracion.gif)
--->
+### Funcionamiento General
+![Demostración del brazo robótico EEZYbotARM MK2 en funcionamiento](Media/demostracion.gif)
+
+### Interfaz de Control y Monitoreo SQL en Tiempo Real
+![Interfaz gráfica de control en C# con registro SQL en tiempo real](Media/interfaz-grafica.png)
+
+### Montaje Físico y Periféricos
+![Brazo robótico EEZYbotARM MK2 y mando DualShock 4](Media/brazo-mando-ps4.jpeg)
+
+![Vista lateral del mecanismo articulado de 3 grados de libertad](Media/brazo-perfil-lateral.jpeg)
 
 ---
 
@@ -25,6 +29,10 @@ El sistema físico está compuesto por los siguientes módulos:
 * **Microcontrolador y driver PWM:** Un **ESP32** recibe las tramas de ángulos desde la PC por puerto serie (**UART a 115200 baudios**) y comanda los servomotores a través de un módulo **PCA9685** conectado mediante **bus I2C**.
 * **Alimentación dedicada:** Los servomotores se alimentan de forma independiente mediante la línea de **5 V de una fuente ATX de PC**, evitando caídas de tensión o reinicios del ESP32 al mover múltiples ejes en simultáneo.
 * **Control manual:** Joystick **DualShock 4 (PS4)** vinculado por Bluetooth a la computadora.
+
+![Etapa de control: ESP32 conectado por I2C al driver PWM PCA9685](Media/circuito-esp32-pca9685.jpeg)
+
+![Detalle del efector final (pinza) accionado por servomotor SG90](Media/detalle-pinza-sg90.jpeg)
 
 ---
 
@@ -77,5 +85,5 @@ EEZYBOT-ARM-MK2/
 │       └── EEZYBOT_ARM_MK2.ino                       # Firmware para ESP32 (UART + PCA9685 I2C)
 ├── SQL/
 │   └── CrearBaseDatos.sql                            # Script de creación de BrazoRobotDB y controlOperaciones
-├── Media/                                            # Capturas de pantalla, fotos del armado y demostraciones
+├── Media/                                            # Capturas de pantalla, fotos del armado y GIF de demostración
 └── README.md
